@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أداة متابعة الجرد</title>
+<style>
+  body{font-family:system-ui,Segoe UI,Tahoma,sans-serif;background:#0d1117;color:#e6edf3;margin:0;padding:24px}
+  h1{font-size:22px;margin:0 0 16px}
+  table{width:100%;border-collapse:collapse;margin:12px 0}
+  th,td{padding:8px;border-bottom:1px solid #30363d;text-align:right;font-size:14px}
+  input{background:#161b22;border:1px solid #30363d;color:#e6edf3;padding:6px;width:110px;border-radius:6px}
+  button{background:#238636;border:0;color:#fff;padding:8px 14px;border-radius:6px;font-size:14px;cursor:pointer}
+  .diff-bad{color:#f85149;font-weight:600}
+  .diff-ok{color:#3fb950}
+</style>
+</head>
+<body>
+  <h1>أداة متابعة الجرد</h1>
+  <p>اكتب الرصيد المسجل والرصيد الفعلي لكل صنف، والأداة تحسب الفرق.</p>
+  <table id="t">
+    <thead><tr><th>الصنف</th><th>الرصيد المسجل</th><th>الرصيد الفعلي</th><th>الفرق</th></tr></thead>
+    <tbody>
+      <tr><td>ورق A4</td><td><input value="120"></td><td><input value="117"></td><td class="diff-bad">-3</td></tr>
+      <tr><td>حبر طابعة</td><td><input value="18"></td><td><input value="18"></td><td class="diff-ok">0</td></tr>
+      <tr><td>ملفات أرشيف</td><td><input value="40"></td><td><input value="36"></td><td class="diff-bad">-4</td></tr>
+    </tbody>
+  </table>
+  <button onclick="calc()">احسب الفرق</button>
+  <script>
+    function calc(){
+      document.querySelectorAll('#t tbody tr').forEach(function(tr){
+        var i=tr.querySelectorAll('input');
+        var d=(Number(i[1].value)||0)-(Number(i[0].value)||0);
+        var c=tr.querySelectorAll('td')[3];
+        c.textContent=(d>0?'+':'')+d;
+        c.className=d===0?'diff-ok':'diff-bad';
+      });
+    }
+  </script>
+</body>
+</html>
